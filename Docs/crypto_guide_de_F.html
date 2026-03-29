@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krypto Leitfaden</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1116;
+    --card: #181b22;
+    --card-border: #23272f;
+    --text: #e8e6e1;
+    --text-muted: #8a8d95;
+    --accent: #f0a830;
+    --accent-glow: rgba(240, 168, 48, 0.12);
+    --green: #34d399;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --link: #60a5fa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    position: relative;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(32px, 6vw, 52px);
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 17px;
+    max-width: 480px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    margin: 48px auto;
+    max-width: 720px;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, rgba(248, 113, 113, 0.06), rgba(240, 168, 48, 0.06));
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 12px;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .disclaimer strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Section headers */
+  .section {
+    margin: 56px auto;
+    max-width: 720px;
+    padding: 0 24px;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+    display: block;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .section > p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  /* Coin cards */
+  .coin-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .coin-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .coin-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .coin-rank {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .coin-card:nth-child(1) .coin-rank { background: linear-gradient(135deg, #7c3aed, #a78bfa); color: #fff; }
+  .coin-card:nth-child(2) .coin-rank { background: linear-gradient(135deg, #2563eb, #60a5fa); color: #fff; }
+  .coin-card:nth-child(3) .coin-rank { background: linear-gradient(135deg, #0d9488, #34d399); color: #fff; }
+  .coin-card:nth-child(4) .coin-rank { background: linear-gradient(135deg, #d97706, #f0a830); color: #fff; }
+  .coin-card:nth-child(5) .coin-rank { background: linear-gradient(135deg, #475569, #94a3b8); color: #fff; }
+
+  .coin-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .coin-ticker {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+
+  .coin-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* NND fun card */
+  .nnd-card {
+    background: linear-gradient(135deg, var(--card) 0%, rgba(240, 168, 48, 0.05) 100%);
+    border: 1px dashed var(--accent);
+    border-radius: 14px;
+    padding: 28px;
+    margin-top: 32px;
+  }
+
+  .nnd-card .nnd-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .nnd-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .nnd-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* Exchange cards */
+  .exchange-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .exchange-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .exchange-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .exchange-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .exchange-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--accent-glow);
+    color: var(--accent);
+    border: 1px solid rgba(240, 168, 48, 0.25);
+  }
+
+  .exchange-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .exchange-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s ease;
+  }
+
+  .exchange-link:hover { color: var(--accent); }
+  .exchange-link::after { content: ' →'; }
+
+  .exchange-note {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: rgba(96, 165, 250, 0.06);
+    border: 1px solid rgba(96, 165, 250, 0.15);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Safety section */
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .step-badge.ok { color: var(--green); }
+  .step-badge.best { color: var(--accent); }
+
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .step-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .step-card a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .step-card a:hover { color: var(--accent); }
+
+  .highlight-box {
+    margin-top: 28px;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, rgba(240, 168, 48, 0.08), rgba(52, 211, 153, 0.06));
+    border: 1px solid rgba(240, 168, 48, 0.2);
+    border-radius: 12px;
+  }
+
+  .highlight-box p {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .highlight-box .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 48px 24px 60px;
+    margin-top: 40px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .footer p {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  .footer .sig {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .hero { padding: 60px 20px 40px; }
+    .section { padding: 0 16px; }
+    .disclaimer { margin: 32px 16px; padding: 20px; }
+    .coin-card, .exchange-card, .step-card, .nnd-card { padding: 22px; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .coin-card, .exchange-card, .step-card, .nnd-card {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .coin-card:nth-child(1) { animation-delay: 0.05s; }
+  .coin-card:nth-child(2) { animation-delay: 0.1s; }
+  .coin-card:nth-child(3) { animation-delay: 0.15s; }
+  .coin-card:nth-child(4) { animation-delay: 0.2s; }
+  .coin-card:nth-child(5) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-icon">₿</span>
+  <h1>Krypto <span>Leitfaden</span></h1>
+  <p>Persönlicher Überblick — was ich besitze, wo ich kaufe und wie ich es schütze</p>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="container">
+  <div class="disclaimer">
+    <strong>⚠️ Wichtiger Hinweis:</strong> Das ist keine Finanzberatung. Ich bin kein Experte. Das hier ist nur das, was ich persönlich mag, woran ich glaube und was ich besitze. Krypto ist sehr volatil — die Preise steigen und fallen dramatisch. Also die goldene Regel: <strong>Investiere niemals Geld, dessen Verlust du dir nicht leisten kannst.</strong> Nur Geld, das du wirklich nicht brauchst. Wenn du das im Hinterkopf behältst, lies weiter.
+  </div>
+</div>
+
+<!-- SECTION 1: COINS -->
+<div class="section">
+  <div class="section-label">Teil 1</div>
+  <h2>Was mir gefällt</h2>
+  <p>Das sind die Kryptowährungen, an die ich persönlich langfristig glaube. Keine Garantie — nur meine Sicht.</p>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">1</div>
+      <div><span class="coin-name">Solana</span><span class="coin-ticker">SOL</span></div>
+    </div>
+    <div class="coin-desc">Meiner Meinung nach momentan die beste Wahl, wenn du etwas relativ Sicheres suchst (im Krypto-Bereich natürlich). Sie ist schnell, hat ein riesiges Ökosystem, und viele Projekte laufen darauf. Wenn ich nur eine Währung wählen müsste und ruhig schlafen wollen würde, wäre es Solana.</div>
+  </div>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">2</div>
+      <div><span class="coin-name">Sui</span><span class="coin-ticker">SUI</span></div>
+    </div>
+    <div class="coin-desc">Ein neueres Projekt, das direkt mit Solana konkurriert. Ich persönlich besitze Sui. Es hat großes Potenzial, aber es ist ein höheres Risiko, weil es noch ein junges Projekt ist. Wenn es wächst, könnte es groß werden.</div>
+  </div>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">3</div>
+      <div><span class="coin-name">Cardano</span><span class="coin-ticker">ADA</span></div>
+    </div>
+    <div class="coin-desc">Ein weiteres starkes Projekt mit einer großen Community. Hat Potenzial, auch wenn es sich langsamer bewegt. Erwähnenswert.</div>
+  </div>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">4</div>
+      <div><span class="coin-name">Bitcoin</span><span class="coin-ticker">BTC</span></div>
+    </div>
+    <div class="coin-desc">Der Klassiker. Die bekannteste Kryptowährung der Welt. Die stabilste im gesamten Krypto-Bereich. Wenn du konservativ sein willst, ist Bitcoin die Grundlage.</div>
+  </div>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">5</div>
+      <div><span class="coin-name">Ethereum</span><span class="coin-ticker">ETH</span></div>
+    </div>
+    <div class="coin-desc">Die zweitgrößte. Riesiges Ökosystem, Smart Contracts, DeFi — vieles läuft auf Ethereum. Ebenfalls eine solide Wahl.</div>
+  </div>
+
+  <!-- NND -->
+  <div class="nnd-card">
+    <div class="nnd-label">🐕 Bonus — nur zum Spaß</div>
+    <h3>NoNameDOG <span class="coin-ticker">NND</span></h3>
+    <p>Ich habe im November 2024 meinen eigenen Meme-Coin auf Solana erstellt. Es ist ein winziges Projekt, nichts Großes, aber es ist real, es existiert, und ich besitze etwa 20–25 % aller Coins. Bisher hat es keinen großen Wert — die Marktkapitalisierung liegt bei etwa $14.000 — aber wer weiß, was die Zukunft bringt. Vielleicht verbinde ich eines Tages ein Projekt damit und plötzlich ergibt es Sinn. Also wenn du einfach mal reinschauen oder zum Spaß ein paar Euro reinwerfen willst, gibt es immer NND. Aber das ist wirklich keine Anlageempfehlung — das ist rein mein Spielzeug. 😉</p>
+    <p style="margin-top: 12px;">Wenn du mal reinschauen willst, hier ist der Link: <a href="https://dexscreener.com/solana/2sfgkrqzjdqtyj8yxdzzuybsuxjtil732hpucach1uja" target="_blank" style="color: var(--link); text-decoration: none; font-weight: 600;">NoNameDOG auf DexScreener →</a></p>
+  </div>
+</div>
+
+<!-- SECTION 2: EXCHANGES -->
+<div class="section">
+  <div class="section-label">Teil 2</div>
+  <h2>Wo kaufen und verkaufen</h2>
+  <p>Dafür brauchst du eine Börse — das ist eine Webseite oder App, auf der du Kryptowährungen kaufen und verkaufen kannst. Ich persönlich benutze Kraken, aber für dich würde ich eine dieser Plattformen empfehlen:</p>
+
+  <div class="exchange-card">
+    <div class="exchange-header">
+      <span class="exchange-name">Bitpanda</span>
+      <span class="exchange-tag">🏆 Empfehlung</span>
+    </div>
+    <div class="exchange-desc">Eine österreichische Firma — die gesamte Webseite und der Support sind auf Deutsch. Super einfach zu bedienen, ideal für Anfänger. Du kannst Euro per normaler Banküberweisung (SEPA) direkt von deinem Konto überweisen. Neben Krypto kannst du dort auch Aktien und Gold kaufen, falls dich das irgendwann interessiert. Das wäre meine erste Wahl für dich.</div>
+    <a href="https://www.bitpanda.com/de" target="_blank" class="exchange-link">bitpanda.com/de</a>
+  </div>
+
+  <div class="exchange-card">
+    <div class="exchange-header">
+      <span class="exchange-name">Binance</span>
+    </div>
+    <div class="exchange-desc">Die größte Kryptobörse der Welt. Niedrigste Gebühren, die meisten Coins, aber etwas komplizierter in der Bedienung. Wenn dir Bitpanda nicht gefällt, ist das eine starke Alternative.</div>
+    <a href="https://www.binance.com/de" target="_blank" class="exchange-link">binance.com/de</a>
+  </div>
+
+  <div class="exchange-card">
+    <div class="exchange-header">
+      <span class="exchange-name">Coinbase</span>
+    </div>
+    <div class="exchange-desc">Eine amerikanische Firma, sehr übersichtlich und einfach. Funktioniert auch in der Slowakei. Eine gute Wahl für Anfänger.</div>
+    <a href="https://www.coinbase.com" target="_blank" class="exchange-link">coinbase.com</a>
+  </div>
+
+  <div class="exchange-card">
+    <div class="exchange-header">
+      <span class="exchange-name">Revolut</span>
+      <span class="exchange-tag">💡 Am einfachsten</span>
+    </div>
+    <div class="exchange-desc">Wenn du schon Revolut hast (und viele Leute in der Slowakei haben es), kannst du Krypto direkt in der App innerhalb von Sekunden kaufen — ohne dich bei einer Börse registrieren zu müssen. Das ist der schnellste Weg, um anzufangen. Aber Achtung — von Revolut lässt sich Krypto nicht einfach auf eine externe Wallet (z.B. Ledger) übertragen. Es ist also eher zum Ausprobieren geeignet: „Ich werfe mal ein paar Euro rein und schaue, was passiert." Für langfristiges Halten ist eine klassische Börse besser.</div>
+    <a href="https://www.revolut.com" target="_blank" class="exchange-link">revolut.com</a>
+  </div>
+
+  <div class="exchange-note">
+    📋 Alle diese Plattformen sind sicher und reguliert. Bei der Registrierung musst du deine Identität verifizieren (Personalausweis oder Reisepass) — das ist normal und gesetzlich vorgeschrieben. Danach überweist du Euro von deiner Bank und kannst anfangen zu kaufen.
+  </div>
+</div>
+
+<!-- SECTION 3: SAFETY -->
+<div class="section">
+  <div class="section-label">Teil 3</div>
+  <h2>Wie du Krypto sicher aufbewahrst</h2>
+  <p>Das ist vielleicht das Wichtigste, was ich dir sagen kann: <strong style="color: var(--red);">Lass dein Krypto niemals auf der Börse liegen.</strong> Wenn du z.B. Solana auf Bitpanda kaufst, sind deine Coins technisch gesehen immer noch „bei denen" — auf deren Servern. Wenn die Börse gehackt wird, pleitegeht, oder irgendetwas passiert — deine Coins sind weg. Das ist in der Vergangenheit schon oft passiert.</p>
+
+  <div class="step-card">
+    <div class="step-badge ok">✓ Schritt 1 — Gut</div>
+    <h3>Software-Wallet (auf dem Handy)</h3>
+    <p>Es gibt Apps wie Phantom Wallet oder Trust Wallet, die du auf dein Handy installierst und dein Krypto von der Börse dorthin überträgst. Das ist schon viel besser als es auf der Börse zu lassen. Aber ein Handy kann kaputtgehen, verloren gehen oder gestohlen werden...</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-badge best">★ Schritt 2 — Am besten</div>
+    <h3>Hardware-Wallet (der beste Schutz)</h3>
+    <p>Das ist ein kleines Gerät, das aussieht wie ein USB-Stick oder ein kleines Handy. Das ist das, was ich persönlich benutze und empfehle.</p>
+    <p>Es gibt zwei große Hersteller von Hardware-Wallets:</p>
+    <p style="margin-top: 12px;"><strong>Ledger</strong> — das ist das, was ich persönlich benutze. Eine französische Firma. Ich habe die älteren Modelle — Nano S Plus ($59) und Nano X ($99) — und sie funktionieren einwandfrei. Inzwischen gibt es auch neuere, teurere Modelle mit größeren Bildschirmen, aber für den Anfang reicht auch das günstigste.</p>
+    <p style="margin-top: 8px;"><a href="https://shop.ledger.com/" target="_blank" class="exchange-link">shop.ledger.com</a></p>
+    <p style="margin-top: 16px;"><strong>Trezor</strong> — und das ist interessant — Trezor ist ein <strong>tschechisch-slowakisches Produkt!</strong> Hergestellt von der Firma SatoshiLabs in Prag. Es funktioniert genauso wie Ledger, ist ebenfalls sehr sicher, und da es praktisch von den Nachbarn kommt, ist es dir vielleicht näher. Die Modelle starten ab ca. $59.</p>
+    <p style="margin-top: 8px;"><a href="https://trezor.io/" target="_blank" class="exchange-link">trezor.io</a></p>
+    <p style="margin-top: 20px;">Aber Achtung — <strong>dein Krypto befindet sich nicht physisch „in dem Gerät."</strong> Deine Coins sind immer auf der Blockchain (im Internet). Die Hardware-Wallet gibt dir nur den <strong>privaten Schlüssel</strong> — das ist so etwas wie ein Passwort, das dir ermöglicht, auf deine Coins zuzugreifen, sie zu versenden oder zu verschieben. Ohne diesen Schlüssel kommt niemand an sie heran.</p>
+    <p style="margin-top: 12px;">Wenn du die Wallet einrichtest, bekommst du <strong>12 oder 24 Wörter</strong> — das ist deine Sicherung. Diese Wörter schreibst du auf Papier und bewahrst sie an einem sicheren Ort auf. Wenn dein Gerät kaputtgeht oder verloren geht, kannst du mit diesen Wörtern den Zugang zu allem wiederherstellen. Deshalb nennt man es manchmal auch „Paper Wallet" — weil die eigentliche Absicherung das Papier mit den Wörtern ist.</p>
+  </div>
+
+  <div class="highlight-box">
+    <p>Der ganze Ablauf ist einfach:</p>
+    <div class="flow">
+      <span class="flow-step">Krypto auf der Börse kaufen</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Auf Ledger/Trezor übertragen</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Ruhe haben 😌</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>Das ist nur meine persönliche Sicht. Nichts davon ist eine Garantie. Sei vorsichtig und lerne. 💛</p>
+  <div class="sig">— Rasti</div>
+</div>
+
+</body>
+</html>

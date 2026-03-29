@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krypto Sprievodca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1116;
+    --card: #181b22;
+    --card-border: #23272f;
+    --text: #e8e6e1;
+    --text-muted: #8a8d95;
+    --accent: #f0a830;
+    --accent-glow: rgba(240, 168, 48, 0.12);
+    --green: #34d399;
+    --red: #f87171;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --link: #60a5fa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hero {
+    position: relative;
+    padding: 80px 24px 60px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(32px, 6vw, 52px);
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 17px;
+    max-width: 480px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    margin: 48px auto;
+    max-width: 720px;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, rgba(248, 113, 113, 0.06), rgba(240, 168, 48, 0.06));
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    border-radius: 12px;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .disclaimer strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Section headers */
+  .section {
+    margin: 56px auto;
+    max-width: 720px;
+    padding: 0 24px;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+    display: block;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .section > p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  /* Coin cards */
+  .coin-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .coin-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .coin-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .coin-rank {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .coin-card:nth-child(1) .coin-rank { background: linear-gradient(135deg, #7c3aed, #a78bfa); color: #fff; }
+  .coin-card:nth-child(2) .coin-rank { background: linear-gradient(135deg, #2563eb, #60a5fa); color: #fff; }
+  .coin-card:nth-child(3) .coin-rank { background: linear-gradient(135deg, #0d9488, #34d399); color: #fff; }
+  .coin-card:nth-child(4) .coin-rank { background: linear-gradient(135deg, #d97706, #f0a830); color: #fff; }
+  .coin-card:nth-child(5) .coin-rank { background: linear-gradient(135deg, #475569, #94a3b8); color: #fff; }
+
+  .coin-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .coin-ticker {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+
+  .coin-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* NND fun card */
+  .nnd-card {
+    background: linear-gradient(135deg, var(--card) 0%, rgba(240, 168, 48, 0.05) 100%);
+    border: 1px dashed var(--accent);
+    border-radius: 14px;
+    padding: 28px;
+    margin-top: 32px;
+  }
+
+  .nnd-card .nnd-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .nnd-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .nnd-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* Exchange cards */
+  .exchange-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .exchange-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .exchange-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .exchange-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .exchange-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--accent-glow);
+    color: var(--accent);
+    border: 1px solid rgba(240, 168, 48, 0.25);
+  }
+
+  .exchange-desc {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .exchange-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s ease;
+  }
+
+  .exchange-link:hover { color: var(--accent); }
+  .exchange-link::after { content: ' →'; }
+
+  .exchange-note {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: rgba(96, 165, 250, 0.06);
+    border: 1px solid rgba(96, 165, 250, 0.15);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Safety section */
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .step-badge.ok { color: var(--green); }
+  .step-badge.best { color: var(--accent); }
+
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .step-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .step-card a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .step-card a:hover { color: var(--accent); }
+
+  .highlight-box {
+    margin-top: 28px;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, rgba(240, 168, 48, 0.08), rgba(52, 211, 153, 0.06));
+    border: 1px solid rgba(240, 168, 48, 0.2);
+    border-radius: 12px;
+  }
+
+  .highlight-box p {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .highlight-box .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .flow-step {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 48px 24px 60px;
+    margin-top: 40px;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .footer p {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  .footer .sig {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .hero { padding: 60px 20px 40px; }
+    .section { padding: 0 16px; }
+    .disclaimer { margin: 32px 16px; padding: 20px; }
+    .coin-card, .exchange-card, .step-card, .nnd-card { padding: 22px; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .coin-card, .exchange-card, .step-card, .nnd-card {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .coin-card:nth-child(1) { animation-delay: 0.05s; }
+  .coin-card:nth-child(2) { animation-delay: 0.1s; }
+  .coin-card:nth-child(3) { animation-delay: 0.15s; }
+  .coin-card:nth-child(4) { animation-delay: 0.2s; }
+  .coin-card:nth-child(5) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-icon">₿</span>
+  <h1>Krypto <span>Sprievodca</span></h1>
+  <p>Osobný prehľad — čo vlastním, kde kupujem, a ako to chránim</p>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="container">
+  <div class="disclaimer">
+    <strong>⚠️ Dôležité upozornenie:</strong> Toto nie je žiadna finančná rada. Ja nie som žiadny expert. Toto je len to, čo ja osobne mám rád, čomu verím, a čo vlastním. Krypto je veľmi volatilné — ceny idú hore aj dole dramaticky. Takže zlaté pravidlo: <strong>nikdy nedávaj peniaze, ktoré si nemôžeš dovoliť stratiť.</strong> Len peniaze, ktoré naozaj nepotrebuješ. Keď to máš na pamäti, čítaj ďalej.
+  </div>
+</div>
+
+<!-- SECTION 1: COINS -->
+<div class="section">
+  <div class="section-label">Časť 1</div>
+  <h2>Čo sa mi páči</h2>
+  <p>Toto sú kryptomeny, ktorým ja osobne verím dlhodobo. Žiadna garancia — len môj pohľad.</p>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">1</div>
+      <div><span class="coin-name">Solana</span><span class="coin-ticker">SOL</span></div>
+    </div>
+    <div class="coin-desc">Podľa mňa momentálne najlepšia stávka, ak chceš niečo relatívne bezpečnejšie (v rámci krypta, samozrejme). Je rýchla, má obrovský ekosystém, veľa projektov beží na nej. Keby som si mal vybrať jednu menu a byť pokojný, je to Solana.</div>
+  </div>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">2</div>
+      <div><span class="coin-name">Sui</span><span class="coin-ticker">SUI</span></div>
+    </div>
+    <div class="coin-desc">Novší projekt, ktorý priamo konkuruje Solane. Ja osobne vlastním Sui. Má veľký potenciál, ale je to väčšie riziko, lebo je to ešte mladý projekt. Ak vyrastie, môže to byť veľké.</div>
+  </div>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">3</div>
+      <div><span class="coin-name">Cardano</span><span class="coin-ticker">ADA</span></div>
+    </div>
+    <div class="coin-desc">Ďalší silný projekt s veľkou komunitou. Má potenciál, aj keď sa pohybuje pomalšie. Stojí za zmienku.</div>
+  </div>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">4</div>
+      <div><span class="coin-name">Bitcoin</span><span class="coin-ticker">BTC</span></div>
+    </div>
+    <div class="coin-desc">Klasika. Najznámejšia kryptomena na svete. Najstabilnejšia z celého krypta. Ak chceš byť konzervatívna, Bitcoin je základ.</div>
+  </div>
+
+  <div class="coin-card">
+    <div class="coin-header">
+      <div class="coin-rank">5</div>
+      <div><span class="coin-name">Ethereum</span><span class="coin-ticker">ETH</span></div>
+    </div>
+    <div class="coin-desc">Druhá najväčšia. Obrovský ekosystém, smart kontrakty, DeFi — veľa vecí beží na Ethereu. Tiež solídna voľba.</div>
+  </div>
+
+  <!-- NND -->
+  <div class="nnd-card">
+    <div class="nnd-label">🐕 Bonus — len pre zábavu</div>
+    <h3>NoNameDOG <span class="coin-ticker">NND</span></h3>
+    <p>Ja som si v novembri 2024 vytvoril vlastnú meme menu na Solane. Je to maličký projekt, nič veľké, ale je reálny, existuje, a ja vlastním asi 20–25 % všetkých mincí. Zatiaľ to nemá žiadnu veľkú hodnotu — market cap je asi $14 000 — ale kto vie, čo bude v budúcnosti. Možno jedného dňa na to napojím nejaký projekt a zrazu to bude mať zmysel. Takže ak by si sa chcela len tak pozrieť alebo pre srandu hodiť pár eur, vždy je tu aj NND. Ale toto naozaj nie je investičná rada — toto je čisto moja hračka. 😉</p>
+    <p style="margin-top: 12px;">Ak sa chceš pozrieť, tu je odkaz: <a href="https://dexscreener.com/solana/2sfgkrqzjdqtyj8yxdzzuybsuxjtil732hpucach1uja" target="_blank" style="color: var(--link); text-decoration: none; font-weight: 600;">NoNameDOG na DexScreener →</a></p>
+  </div>
+</div>
+
+<!-- SECTION 2: EXCHANGES -->
+<div class="section">
+  <div class="section-label">Časť 2</div>
+  <h2>Kde kupovať a predávať</h2>
+  <p>Na to potrebuješ burzu — to je stránka alebo aplikácia, kde si kúpiš a predáš kryptomeny. Ja osobne používam Kraken, ale pre teba by som odporúčal jednu z týchto troch:</p>
+
+  <div class="exchange-card">
+    <div class="exchange-header">
+      <span class="exchange-name">Bitpanda</span>
+      <span class="exchange-tag">🏆 Odporúčam</span>
+    </div>
+    <div class="exchange-desc">Rakúska firma, takže celá stránka aj podpora je v nemčine. Super jednoduchá na používanie, ideálna pre začiatočníkov. Vieš si tam previesť eurá cez normálny bankový prevod (SEPA) priamo zo slovenského účtu. Okrem krypta tam vieš kúpiť aj akcie a zlato, keby ťa to niekedy zaujímalo. Toto by bola moja prvá voľba pre teba.</div>
+    <a href="https://www.bitpanda.com" target="_blank" class="exchange-link">bitpanda.com</a>
+  </div>
+
+  <div class="exchange-card">
+    <div class="exchange-header">
+      <span class="exchange-name">Binance</span>
+    </div>
+    <div class="exchange-desc">Najväčšia kryptoburza na svete. Najnižšie poplatky, najviac mincí, ale je trochu zložitejšia na ovládanie. Ak sa ti Bitpanda nebude páčiť, toto je silná alternatíva.</div>
+    <a href="https://www.binance.com/sk" target="_blank" class="exchange-link">binance.com/sk</a>
+  </div>
+
+  <div class="exchange-card">
+    <div class="exchange-header">
+      <span class="exchange-name">Coinbase</span>
+    </div>
+    <div class="exchange-desc">Americká firma, veľmi prehľadná a jednoduchá. Tiež funguje na Slovensku. Dobrá voľba pre začiatočníkov.</div>
+    <a href="https://www.coinbase.com" target="_blank" class="exchange-link">coinbase.com</a>
+  </div>
+
+  <div class="exchange-card">
+    <div class="exchange-header">
+      <span class="exchange-name">Revolut</span>
+      <span class="exchange-tag">💡 Najjednoduchšie</span>
+    </div>
+    <div class="exchange-desc">Ak už máš Revolut (a veľa ľudí na Slovensku ho má), tak krypto vieš kúpiť priamo v aplikácii za pár sekúnd — bez registrácie na žiadnej burze. Je to najrýchlejší spôsob, ako začať. Ale pozor — z Revolutu sa nedá jednoducho presunúť krypto na externú peňaženku (napr. Ledger), takže je to skôr na "skúsim, hodím tam pár eur a uvidím." Na dlhodobé držanie je lepšia klasická burza.</div>
+    <a href="https://www.revolut.com" target="_blank" class="exchange-link">revolut.com</a>
+  </div>
+
+  <div class="exchange-note">
+    📋 Všetky tieto platformy sú bezpečné a regulované. Pri registrácii budeš musieť overiť svoju identitu (občiansky preukaz alebo pas) — to je normálne, vyžaduje to zákon. Potom si prevedieš eurá z banky a môžeš začať kupovať.
+  </div>
+</div>
+
+<!-- SECTION 3: SAFETY -->
+<div class="section">
+  <div class="section-label">Časť 3</div>
+  <h2>Ako bezpečne uchovávať krypto</h2>
+  <p>Toto je možno to najdôležitejšie, čo ti môžem povedať: <strong style="color: var(--red);">nikdy nenechávaj krypto na burze.</strong> Keď si kúpiš napríklad Solanu na Bitpande, tak tie mince sú technicky stále "u nich" — na ich serveroch. Keby sa burza hackla, keby skrachovala, keby čokoľvek — tvoje mince sú preč. Už sa to v minulosti stalo mnohokrát.</p>
+
+  <div class="step-card">
+    <div class="step-badge ok">✓ Krok 1 — Dobrý</div>
+    <h3>Softvérová peňaženka (na telefóne)</h3>
+    <p>Existujú aplikácie ako Phantom Wallet alebo Trust Wallet, ktoré si nainštaluješ na mobil a prevedieš tam svoje krypto z burzy. To je už oveľa lepšie než nechať to na burze. Ale telefón sa môže pokaziť, stratiť, ukradnúť...</p>
+  </div>
+
+  <div class="step-card">
+    <div class="step-badge best">★ Krok 2 — Najlepší</div>
+    <h3>Hardvérová peňaženka (najlepšia ochrana)</h3>
+    <p>Je to malé zariadenie, vyzerá ako USB kľúč alebo malý telefón. Toto je to, čo ja osobne používam a odporúčam.</p>
+    <p>Existujú dva hlavné výrobcovia hardvérových peňaženiek:</p>
+    <p style="margin-top: 12px;"><strong>Ledger</strong> — to je to, čo ja osobne používam. Francúzska firma. Mám staršie modely — Nano S Plus ($59) a Nano X ($99) — a fungujú perfektne. Teraz majú aj novšie, drahšie modely s väčšími obrazovkami, ale pre začiatok stačí aj ten najlacnejší.</p>
+    <p style="margin-top: 8px;"><a href="https://shop.ledger.com/" target="_blank" class="exchange-link">shop.ledger.com</a></p>
+    <p style="margin-top: 16px;"><strong>Trezor</strong> — a toto je zaujímavé — Trezor je <strong>česko-slovenský produkt!</strong> Vyrába ho firma SatoshiLabs v Prahe. Funguje rovnako ako Ledger, je tiež veľmi bezpečný, a keďže je to prakticky od susedov, možno ti bude bližší. Modely začínajú od cca $59.</p>
+    <p style="margin-top: 8px;"><a href="https://trezor.io/" target="_blank" class="exchange-link">trezor.io</a></p>
+    <p style="margin-top: 20px;">Ale pozor — <strong>tvoje krypto nie je fyzicky "v tom zariadení."</strong> Tvoje mince sú vždy na blockchaine (na internete). Hardvérová peňaženka ti len dáva <strong>súkromný kľúč</strong> — to je niečo ako heslo, ktoré ti umožňuje pristupovať k tvojim minciam, posielať ich, alebo presúvať. Bez toho kľúča sa k nim nikto nedostane.</p>
+    <p style="margin-top: 12px;">Keď si peňaženku nastavíš, dostaneš <strong>12 alebo 24 slov</strong> — to je tvoja záloha. Tieto slová si napíšeš na papier a schováš na bezpečné miesto. Keby sa ti zariadenie pokazilo alebo stratilo, pomocou tých slov si obnovíš prístup ku všetkému. Preto sa tomu niekedy hovorí aj "paper wallet" — lebo tá skutočná poistka je ten papier so slovami.</p>
+  </div>
+
+  <div class="highlight-box">
+    <p>Celý postup je jednoduchý:</p>
+    <div class="flow">
+      <span class="flow-step">Kúpiš krypto na burze</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Prevedieš na Ledger/Trezor</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Máš pokoj 😌</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>Toto je len môj osobný pohľad. Nič z toho nie je garancia. Buď opatrná a uč sa. 💛</p>
+  <div class="sig">— Rasti</div>
+</div>
+
+</body>
+</html>
